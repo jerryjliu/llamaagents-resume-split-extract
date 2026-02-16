@@ -57,10 +57,12 @@ async def test_process_file_workflow(
     except Exception:
         result = None
     assert result is not None
-    # all generated agent data IDs are alphanumeric strings with 7 characters
-    # the following assert statements ensure that that is the case
-    assert isinstance(result, str)
-    assert len(result) == 7
+    # The workflow returns a list of extracted data IDs (one per resume segment)
+    assert isinstance(result, list)
+    # Each ID should be an alphanumeric string with 7 characters
+    for extracted_id in result:
+        assert isinstance(extracted_id, str)
+        assert len(extracted_id) == 7
 
 
 # </adapt>
