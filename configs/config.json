@@ -3,21 +3,101 @@
     "json_schema": {
       "type": "object",
       "properties": {
-        "document_type": {
+        "full_name": {
           "type": "string",
-          "description": "An overarching category for the type of document (e.g. invoice, purchase order, etc.)"
+          "description": "The candidate's full name"
+        },
+        "email": {
+          "type": ["string", "null"],
+          "description": "Email address"
+        },
+        "phone": {
+          "type": ["string", "null"],
+          "description": "Phone number"
+        },
+        "location": {
+          "type": ["string", "null"],
+          "description": "City, state, or country where the candidate is located"
         },
         "summary": {
-          "type": "string",
-          "description": "A 2-3 sentence summary describing the content of the document"
+          "type": ["string", "null"],
+          "description": "Professional summary or objective statement if present"
         },
-        "key_points": {
+        "work_experience": {
           "type": "array",
-          "items": { "type": "string" },
-          "description": "A list of key points or insights from the document"
+          "items": {
+            "type": "object",
+            "properties": {
+              "company": {
+                "type": "string",
+                "description": "Company or organization name"
+              },
+              "title": {
+                "type": "string",
+                "description": "Job title or role"
+              },
+              "dates": {
+                "type": ["string", "null"],
+                "description": "Employment period (e.g., 'Jan 2020 - Present')"
+              },
+              "description": {
+                "type": ["string", "null"],
+                "description": "Brief description of responsibilities and achievements"
+              }
+            },
+            "required": ["company", "title", "dates", "description"]
+          },
+          "description": "List of work experience entries"
+        },
+        "education": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "institution": {
+                "type": "string",
+                "description": "School, university, or institution name"
+              },
+              "degree": {
+                "type": ["string", "null"],
+                "description": "Degree or certification earned"
+              },
+              "field_of_study": {
+                "type": ["string", "null"],
+                "description": "Major or field of study"
+              },
+              "graduation_date": {
+                "type": ["string", "null"],
+                "description": "Graduation date or expected graduation"
+              }
+            },
+            "required": ["institution", "degree", "field_of_study", "graduation_date"]
+          },
+          "description": "List of educational background entries"
+        },
+        "skills": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "List of skills, technologies, or competencies"
+        },
+        "certifications": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Professional certifications or licenses"
+        },
+        "languages": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Languages spoken"
         }
       },
-      "required": ["document_type", "summary", "key_points"]
+      "required": ["full_name", "email", "phone", "location", "summary", "work_experience", "education", "skills", "certifications", "languages"]
     },
     "settings": {
       "extraction_mode": "PREMIUM",
@@ -29,8 +109,17 @@
     }
   },
   "split": {
-    "categories": [],
-    "settings": {}
+    "categories": [
+      {
+        "name": "resume",
+        "description": "An individual resume or CV containing a person's professional background, work experience, education, and skills. Each resume typically starts with a name and contact information."
+      }
+    ],
+    "settings": {
+      "splitting_strategy": {
+        "allow_uncategorized": false
+      }
+    }
   },
   "classify": {
     "rules": [],
